@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yay!</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <div class="success-container">
+        <h1>Thanks for being the Valentine of Sanskar! ❤️</h1>
+        <img src="https://media.tenor.com/_biwK7H8bLoAAAAi/bear-cute.gif" alt="Cute Teddy Bear" class="teddy-bear">
+        <p style="font-size: 1.5rem; color: #ff4757; font-weight: bold;">I love you! 💖</p>
+    </div>
+    <script>
+        // Confetti effect on load
+        window.onload = () => {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            // Floating hearts
+            setInterval(createHeart, 300);
+        };
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+
+</html>
